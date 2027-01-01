@@ -1,0 +1,7 @@
+name: tells the owner about a product that does not exist
+ask: warnings
+settings: { product: postgre }
+web:
+  https://endoflife.date/api/v1/products/postgre: { status: 404, body: "<html>" }
+expect:
+  error: { message: "endoflife.date has no product postgre. Take the name from the address of its page there, such as postgresql", retry: false }

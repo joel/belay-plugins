@@ -1,0 +1,13 @@
+name: finds the lines of an official image with one request
+ask: warnings
+settings: { image: docker.io/library/wikidb }
+web:
+  https://endoflife.date/api/v1/products/wikidb:
+    json: {"result":{"name":"wikidb","label":"WikiDB","identifiers":[],"links":{"html":"https://endoflife.date/wikidb"},"releases":[{"name":"18","eolFrom":null},{"name":"17","eolFrom":"2029-11-08"},{"name":"9.6","eolFrom":"2021-11-11"},{"name":"9","eolFrom":"2020-01-01"},{"name":"next","eolFrom":"2030-01-01"}]}}
+expect:
+  warnings:
+    - { id: eol-wikidb-17, kind: end_of_life, title: "WikiDB 17 gets no more updates after 2029-11-08", affected: [">= 17, < 18"], "on": "2029-11-08" }
+    - { id: eol-wikidb-9.6, affected: [">= 9.6, < 9.7"] }
+    - { id: eol-wikidb-9, affected: [">= 9, < 9.6"] }
+  requests:
+    - url: https://endoflife.date/api/v1/products/wikidb

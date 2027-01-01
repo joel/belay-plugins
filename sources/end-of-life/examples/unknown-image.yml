@@ -1,0 +1,8 @@
+name: says nothing about an image that endoflife.date does not know
+ask: warnings
+settings: { image: docker.io/team/wiki }
+web:
+  https://endoflife.date/api/v1/products/wiki: { status: 404, body: "<html>" }
+  https://endoflife.date/api/v1/identifiers/purl/: { json: { result: [] } }
+expect:
+  warnings: []

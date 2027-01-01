@@ -1,0 +1,17 @@
+contract: "0.10"
+name: end-of-life
+version: 0.1.0
+title: End of life
+about: Warns about the last day of a version line, as endoflife.date knows it, such as PostgreSQL 14.
+homepage: https://joel.github.io/belay-plugins/
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [warnings]
+
+settings:
+  image: { per: service, from: image, optional: true, about: "the image without its version, such as docker.io/library/postgres" }
+  product: { per: service, optional: true, about: "the name at endoflife.date, such as postgresql, when the image does not say it" }
+
+hosts: [endoflife.date]

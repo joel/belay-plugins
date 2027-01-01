@@ -1,0 +1,9 @@
+name: does not take a product only because it is called like the image
+ask: warnings
+settings: { image: registry.example.org/team/wiki }
+web:
+  https://endoflife.date/api/v1/products/wiki:
+    json: {"result":{"name":"wiki","label":"Somebody else","identifiers":[],"links":{"html":"https://endoflife.date/wiki"},"releases":[{"name":"1","eolFrom":"2027-01-01"}]}}
+  https://endoflife.date/api/v1/identifiers/purl/: { json: { result: [] } }
+expect:
+  warnings: []

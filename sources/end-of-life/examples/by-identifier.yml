@@ -1,0 +1,11 @@
+name: finds an image that has another name than its product
+ask: warnings
+settings: { image: ghcr.io/team/wiki-server }
+web:
+  https://endoflife.date/api/v1/products/wiki-server: { status: 404, body: "<html>" }
+  https://endoflife.date/api/v1/identifiers/purl/:
+    json: { result: [{ identifier: "pkg:oci/wiki-server?repository_url=ghcr.io/team", product: { name: wiki } }] }
+  https://endoflife.date/api/v1/products/wiki:
+    json: {"result":{"name":"wiki","label":"Wiki","identifiers":[],"links":{"html":"https://endoflife.date/wiki"},"releases":[{"name":"3.5","eolFrom":"2027-06-30"}]}}
+expect:
+  warnings: [{ id: eol-wiki-3.5, affected: [">= 3.5, < 3.6"], "on": "2027-06-30" }]

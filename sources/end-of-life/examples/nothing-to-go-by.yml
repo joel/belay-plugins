@@ -1,0 +1,5 @@
+name: says nothing about a service without an image and a product
+ask: warnings
+settings: {}
+expect:
+  warnings: []

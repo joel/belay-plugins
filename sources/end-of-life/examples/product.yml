@@ -1,0 +1,8 @@
+name: takes the product that the owner writes
+ask: warnings
+settings: { image: docker.io/team/wiki, product: Wiki }
+web:
+  https://endoflife.date/api/v1/products/wiki:
+    json: {"result":{"name":"wiki","label":"Wiki","identifiers":[],"links":{"html":"https://endoflife.date/wiki"},"releases":[{"name":"4","eolFrom":"2028-01-01"}]}}
+expect:
+  warnings: [{ id: eol-wiki-4, affected: [">= 4, < 5"] }]
