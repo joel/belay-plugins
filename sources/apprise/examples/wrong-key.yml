@@ -1,0 +1,6 @@
+name: says what a key looks like
+ask: event
+settings: { server: "http://192.0.2.5:8000", key: "http://192.0.2.5:8000/cfg/home" }
+event: { type: update.installed, subject: recipes, text: Recipes is on 3.2.0. }
+expect:
+  error: { message: "key may hold only letters, digits, - and _, as in the address of your configuration", retry: false }

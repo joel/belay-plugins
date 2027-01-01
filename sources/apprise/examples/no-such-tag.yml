@@ -1,0 +1,10 @@
+name: asks about the tags when they reach nobody
+ask: event
+settings: { server: "http://192.0.2.5:8000", key: home, tags: phnoe }
+event: { type: update.caught, subject: recipes, text: Recipes stays on 3.1.4. }
+web:
+  POST http://192.0.2.5:8000/notify/home: { status: 424 }
+expect:
+  error:
+    message: "Apprise could not send to every address. Is there an address with the tags phnoe? Its log says more"
+    retry: false

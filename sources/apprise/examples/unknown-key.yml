@@ -1,0 +1,10 @@
+name: tells what to do when there is nothing under the key
+ask: event
+settings: { server: "http://192.0.2.5:8000", key: home }
+event: { type: update.caught, subject: recipes, text: Recipes stays on 3.1.4. }
+web:
+  POST http://192.0.2.5:8000/notify/home: { status: 404, json: { error: There was no configuration found } }
+expect:
+  error:
+    message: "http://192.0.2.5:8000 has nothing under the key home. Open http://192.0.2.5:8000, save your addresses under this key, and check server and key"
+    retry: false

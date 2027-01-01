@@ -1,0 +1,30 @@
+contract: "0.9"
+name: apprise
+version: 0.1.0
+title: Apprise
+about: Sends what Belay did through your own Apprise server, to mail, chat, MQTT and many others.
+homepage: https://joel.github.io/belay-plugins/
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [event]
+events:
+  - update.waiting
+  - update.installed
+  - update.refused
+  - update.caught
+  - service.adopted
+  - service.went_back
+  - drill.passed
+  - drill.failed
+  - look.failing
+  - updates.halted
+  - updates.resumed
+
+settings:
+  server: { type: url, about: "the address of the Apprise API, such as http://192.0.2.5:8000" }
+  key: { about: "the configuration key, the word after /cfg/ in the address of your configuration" }
+  tags: { optional: true, about: "only the addresses with these tags, such as phone,mail; all means every one" }
+
+hosts: ["{server}"]

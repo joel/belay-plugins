@@ -1,0 +1,9 @@
+name: says failure when all updates are stopped, and passes the tags on
+ask: event
+settings: { server: "http://192.0.2.5:8000", key: home, tags: "phone,mail" }
+event: { type: updates.halted, subject: null, text: All updates are stopped. }
+web:
+  POST http://192.0.2.5:8000/notify/home: { json: { error: null } }
+expect:
+  requests:
+    - json: { title: "Belay: All updates are stopped", type: failure, tag: "phone,mail" }

@@ -1,0 +1,10 @@
+name: does not send a second time when an address failed
+ask: event
+settings: { server: "http://192.0.2.5:8000", key: home }
+event: { type: update.caught, subject: recipes, text: Recipes stays on 3.1.4. }
+web:
+  POST http://192.0.2.5:8000/notify/home: { status: 424, json: { error: One or more notification could not be sent } }
+expect:
+  error:
+    message: "Apprise could not send to every address. If all your addresses have tags, set tags, for example to all. Its log says more"
+    retry: false
