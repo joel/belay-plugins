@@ -93,6 +93,10 @@ rescue JSON::ParserError, TypeError, NoMethodError
 end
 
 ask = JSON.parse($stdin.gets)
+
+# A condition that has nothing to do with the new version may hold an update back, and must never take a good one back.
+verdict("ok") if ask["settings"]["moments"] == "before" && ask["moment"] == "after"
+
 server, query, must, otherwise = ask["settings"].values_at("server", "query", "must", "otherwise")
 condition = Condition.new(must)
 give_up("'must' is #{must.inspect}. Write a comparison and a number, such as \"< 0.01\" or \"== 1\"", again: false) unless condition.readable?

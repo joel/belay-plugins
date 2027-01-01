@@ -1,0 +1,7 @@
+name: does not ask after the update when only the time before counts
+ask: check
+moment: after
+settings: { server: "http://192.0.2.5:9090", query: "time() - backup_last_success_timestamp_seconds", must: "< 93600", moments: before }
+web: {}
+expect:
+  state: ok

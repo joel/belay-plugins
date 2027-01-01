@@ -1,0 +1,10 @@
+name: holds an update back while the last backup is too old
+ask: check
+moment: before
+settings: { server: "http://192.0.2.5:9090", query: "time() - backup_last_success_timestamp_seconds", must: "< 93600", moments: before }
+web:
+  "http://192.0.2.5:9090/api/v1/query?query=time%28%29%20-%20backup_last_success_timestamp_seconds":
+    json: { status: success, data: { resultType: vector, result: [{ metric: {}, value: [1799578800, "100000"] }] } }
+expect:
+  state: wait
+  why: "it is 100000, and it must be < 93600: time() - backup_last_success_timestamp_seconds"

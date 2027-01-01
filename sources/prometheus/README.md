@@ -36,9 +36,13 @@ services:
 | `server` | The address of Prometheus. `http://` works for an address at home | |
 | `query` | A query that gives numbers of one moment. Write it **without** the comparison | |
 | `must` | `<`, `<=`, `>`, `>=`, `==` or `!=`, and a number. No `%`: 1 % is `0.01` | |
+| `moments` | `before`: ask only before an update. `always`: also on the copy and after it | `always` |
 | `otherwise` | What a wrong number means: `wait` or `broken` | `wait` |
 
 The plugin asks one query for each service.
+
+**Use `moments: before` for everything that has nothing to do with the new version**, such as a fresh backup or a working line to the internet. Then a wrong number holds the update back. Without it, a backup that gets too old in the minutes
+after an update would take a good version back.
 
 ## Three queries that work
 
@@ -46,7 +50,7 @@ The plugin asks one query for each service.
 | --- | --- | --- |
 | errors under 1 % | `(sum(rate(http_requests_total{job="wiki",code=~"5.."}[5m])) or vector(0)) / sum(rate(http_requests_total{job="wiki"}[5m]))` | `< 0.01` |
 | every instance up | `up{job="wiki"}` | `== 1` |
-| a backup younger than 26 hours | `time() - backup_last_success_timestamp_seconds{job="wiki"}` | `< 93600` |
+| a backup younger than 26 hours | `time() - backup_last_success_timestamp_seconds{job="wiki"}`, with `moments: before` | `< 93600` |
 
 The metric names are examples. Use your own.
 

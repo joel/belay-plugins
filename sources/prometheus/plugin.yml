@@ -1,4 +1,4 @@
-contract: "0.9"
+contract: "0.10"
 name: prometheus
 version: 0.1.0
 title: Prometheus
@@ -14,6 +14,7 @@ settings:
   server: { type: url, about: "the address of Prometheus, such as http://192.0.2.5:9090" }
   query: { per: service, about: "a PromQL query that gives numbers, without the comparison, such as min(up{job='wiki'})" }
   must: { per: service, about: "what every number must be, such as \"< 0.01\" or \"== 1\"" }
+  moments: { type: choice, choices: [always, before], default: always, per: service, about: "before: only ask before an update, for what has nothing to do with the new version, such as a fresh backup" }
   otherwise: { type: choice, choices: [wait, broken], default: wait, per: service, about: "when a number is wrong: wait asks again, broken ends the waiting at once" }
 
 hosts: ["{server}"]
