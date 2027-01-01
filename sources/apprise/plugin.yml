@@ -1,6 +1,6 @@
-contract: "0.9"
+contract: "0.10"
 name: apprise
-version: 0.1.0
+version: 0.2.0
 title: Apprise
 about: Sends what Belay did through your own Apprise server, to mail, chat, MQTT and many others.
 homepage: https://joel.github.io/belay-plugins/plugins/apprise.html
@@ -16,9 +16,13 @@ events:
   - update.caught
   - service.adopted
   - service.went_back
+  - service.stayed
+  - service.not_adopted
   - drill.passed
   - drill.failed
   - look.failing
+  - warning.found
+  - plugin.stopped
   - updates.halted
   - updates.resumed
 

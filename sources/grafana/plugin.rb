@@ -78,8 +78,8 @@ class Grafana
     reply = fetch("#{@server}#{path}", method:, headers: @headers, **more)
     case reply["status"]
     when 200 then JSON.parse(reply["body"])
-    when 401 then give_up("Grafana does not accept the token. Make a new one for the service account", again: false)
-    when 403 then give_up(forbidden, again: false)
+    when 401 then give_up("Grafana does not accept the token. Make a new one for the service account, and write it into the file of the secret")
+    when 403 then give_up(forbidden)
     else give_up("Grafana did not take the mark: #{reply["status"] || reply["error"]["message"]}#{unknown_dashboard}")
     end
   rescue JSON::ParserError

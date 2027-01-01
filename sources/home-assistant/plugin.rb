@@ -34,7 +34,7 @@ def notify(server, token, send, event)
     headers: {"Authorization" => "Bearer #{token}", "Content-Type" => "application/json"})
   case reply["status"]
   when 200, 201 then say(answer: {})
-  when 401, 403 then give_up("Home Assistant does not accept the token", again: false)
+  when 401, 403 then give_up("Home Assistant does not accept the token. Make a new one, and write it into the file of the secret")
   else give_up("Home Assistant did not take the message: #{reply["status"] || reply["error"]["message"]}")
   end
 end

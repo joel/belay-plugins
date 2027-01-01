@@ -6,4 +6,4 @@ event: { type: update.installed, subject: wiki, text: "Wiki runs 1.25.0 now." }
 web:
   "http://192.0.2.5:3000/api/annotations?type=annotation&limit=100&tags=belay&tags=service%3Awiki&dashboardUID=belay": { status: 403, json: { message: Access denied } }
 expect:
-  error: { message: "The token may not write on the dashboard \"belay\". Give its service account the permission Edit on it, and check the UID", retry: false }
+  error: { message: "The token may not write on the dashboard \"belay\". Give its service account the permission Edit on it, and check the UID", retry: true }

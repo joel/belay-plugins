@@ -23,6 +23,6 @@ printf '%s\n' "$ask" | jq -c '{
 read -r reply
 case $(printf '%s\n' "$reply" | jq -r '.status // .error.message') in
   200) echo '{"answer": {}}' ;;
-  401 | 403) echo '{"error": {"message": "Gotify does not accept the token", "retry": false}}' ;;
+  401 | 403) echo '{"error": {"message": "Gotify does not accept the token. Make a new one under Apps, and write it into the file of the secret"}}' ;;
   *) printf '%s\n' "$reply" | jq -c '{error: {message: "Gotify did not take the message: \(.status // .error.message)"}}' ;;
 esac

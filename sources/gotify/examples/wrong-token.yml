@@ -1,0 +1,9 @@
+name: says what to do about a wrong token
+ask: event
+settings: { server: "https://push.example.org" }
+secrets: { token: an-invented-token }
+event: { type: update.installed, subject: wiki, text: "Wiki runs 1.25.0 now." }
+web:
+  POST https://push.example.org/message: { status: 401, json: { error: Unauthorized } }
+expect:
+  error: { message: "Gotify does not accept the token. Make a new one under Apps, and write it into the file of the secret" }

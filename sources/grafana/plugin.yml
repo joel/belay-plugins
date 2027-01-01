@@ -1,6 +1,6 @@
 contract: "0.9"
 name: grafana
-version: 0.1.0
+version: 0.1.1
 title: Grafana
 about: Marks each update in your Grafana graphs, as a region from its start to its end where it can.
 homepage: https://joel.github.io/belay-plugins/plugins/grafana.html

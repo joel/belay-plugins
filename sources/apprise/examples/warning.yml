@@ -1,0 +1,9 @@
+name: passes a warning on
+ask: event
+settings: { server: "http://192.0.2.5:8000", key: home }
+event: { type: warning.found, subject: wiki, text: "Wiki 1.5.0 has a known security hole (high): A page shows too much" }
+web:
+  POST http://192.0.2.5:8000/notify/home: { status: 200, json: { error: null } }
+expect:
+  requests:
+    - { method: POST, url: "http://192.0.2.5:8000/notify/home" }

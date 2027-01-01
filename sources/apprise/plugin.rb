@@ -27,9 +27,13 @@ EVENTS = {
   "update.caught" => ["Update taken back", "warning"],
   "service.adopted" => ["Looked after from now on", "success"],
   "service.went_back" => ["Back to the version before", "info"],
+  "service.stayed" => ["Could not go back", "failure"],
+  "service.not_adopted" => ["Not looked after, it runs as before", "warning"],
   "drill.passed" => ["Fire drill passed", "success"],
   "drill.failed" => ["Fire drill failed", "warning"],
   "look.failing" => ["Cannot find out the versions", "warning"],
+  "warning.found" => ["A warning", "warning"],
+  "plugin.stopped" => ["A plugin was taken out of use", "warning"],
   "updates.halted" => ["All updates are stopped", "failure"],
   "updates.resumed" => ["Updates go on", "success"]
 }.freeze
