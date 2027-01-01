@@ -34,7 +34,7 @@ So make an empty dashboard just for this, with the UID `belay`, and do this once
 2. On the dashboard: Settings, Permissions: add the service account with *Edit*.
 
 *Edit* is more than writing marks: the token can also change and delete **that dashboard**. Keep nothing on it that you
-would miss. Grafana without an enterprise licence has no smaller right. The plugin also needs to read the marks, which
+would miss. No smaller right was found in the open-source Grafana. The plugin also needs to read the marks, which
 this right includes.
 
 ## Seeing the marks
