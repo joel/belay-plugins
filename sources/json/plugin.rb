@@ -37,6 +37,16 @@ class Path
 
   def one(data) = all(data).first.last
 
+  # What an owner reads about something that stood in the way.
+  def self.describe(data)
+    case data
+    when Hash then data.empty? ? "empty" : "an object with #{data.keys.first(8).join(", ")}"
+    when Array then "a list of #{data.size}"
+    when nil then "null"
+    else data.to_s[0, 40].inspect
+    end
+  end
+
   private
 
   def take(step, index, name, data)
@@ -57,16 +67,7 @@ class Path
 
   def missing(index, data)
     place = index.zero? ? "the answer" : @steps.first(index).join(".")
-    raise Missing, "#{self} finds nothing: #{place} is #{describe(data)}"
-  end
-
-  def describe(data)
-    case data
-    when Hash then data.empty? ? "empty" : "an object with #{data.keys.first(8).join(", ")}"
-    when Array then "a list of #{data.size}"
-    when nil then "null"
-    else data.to_s[0, 40].inspect
-    end
+    raise Missing, "#{self} finds nothing: #{place} is #{Path.describe(data)}"
   end
 end
 
@@ -136,8 +137,7 @@ class Versions
     first = entries.first.last
     found = @version ? @version.one(first) : first
     where = @version ? "at #{@version}" : "without a version setting"
-    shown = found.is_a?(Hash) ? "an object with #{found.keys.first(8).join(", ")}" : found.inspect[0, 60]
-    "no version that Belay can compare #{where}. The first of #{entries.size} entries has #{shown}"
+    "no version that Belay can compare #{where}. The first of #{entries.size} entries has #{Path.describe(found)}"
   rescue Path::Missing => e
     "no version: in the first entry, #{e.message}"
   end
@@ -162,7 +162,7 @@ class Running
   def from(data)
     value = @path.one(data)
     number = value.to_s[NUMBER, 1] if value.is_a?(String) || value.is_a?(Integer)
-    number or give_up("#{@path} is #{value.inspect[0, 60]}, not a version such as 1.2.3")
+    number or give_up("#{@path} is #{Path.describe(value)}, not a version such as 1.2.3")
   end
 end
 
