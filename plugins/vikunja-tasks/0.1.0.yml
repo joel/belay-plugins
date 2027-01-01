@@ -1,0 +1,7 @@
+source: https://github.com/joel/belay-plugins
+commit: 1a3aba406b9d805c01b30eb7ab389afa99072e98
+path: sources/vikunja-tasks
+digest: sha256:80a688df2d894dd29882cab92d99ddc48cf6673fdd42f950182617e5445c3639
+publisher:
+  name: Belay
+  url: https://github.com/joel/belay-next
