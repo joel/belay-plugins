@@ -122,7 +122,9 @@ class Lines
       piece
     end
     found << ">= #{from}, < #{after(name)}" if before?(from, after(name))
-    found.empty? ? [">= #{name}, < #{after(name)}"] : found.first(100)
+    return [">= #{name}, < #{after(name)}"] if found.empty?
+
+    (found.size > 20) ? ["unknown"] : found # Belay reads 20 ranges for one warning
   end
 
   def inner(name)

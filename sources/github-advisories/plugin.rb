@@ -105,7 +105,9 @@ class Advice
     return if @elsewhere || @advisory["withdrawn_at"]
 
     ranges = @entries.map { Ranges.new(it) }
-    affected = ranges.flat_map(&:affected).uniq.first(100)
+    affected = ranges.flat_map(&:affected).uniq
+    # Belay reads 20 ranges for one warning. Leaving some out would look like "not affected".
+    affected = ["unknown"] if affected.size > 20
     fixed = ranges.flat_map(&:fixed).uniq.grep(/\d+\.\d+/).grep_v(/@/)
     names = @entries.filter_map { it.dig("package", "name").to_s.strip }.reject(&:empty?).uniq
     severity = @advisory["severity"]
