@@ -5,3 +5,4 @@ digest: sha256:80a688df2d894dd29882cab92d99ddc48cf6673fdd42f950182617e5445c3639
 publisher:
   name: Belay
   url: https://github.com/joel/belay-next
+review: ours
