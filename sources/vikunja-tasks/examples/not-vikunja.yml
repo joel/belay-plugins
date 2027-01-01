@@ -1,0 +1,7 @@
+name: writes nothing when no list comes back
+ask: event
+settings: { server: "http://192.0.2.5:3456", project: 3 }
+secrets: { token: an-invented-token }
+event: {"type":"update.waiting","id":"w1","data":{"to":"3.0.0"}}
+web: {"http://192.0.2.5:3456/api/v1/projects/3/tasks?filter=description%20like%20%22event%3Aw1%3B%22":{"json":{}}}
+expect: {"error":{"message":"the server did not send a list, so nothing was written"}}

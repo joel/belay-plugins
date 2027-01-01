@@ -1,0 +1,7 @@
+name: does nothing at the end of an update it has no task for
+ask: event
+settings: { server: "http://192.0.2.5:3456", project: 3 }
+secrets: { token: an-invented-token }
+event: {"type":"update.installed","id":"i9","data":{"to":"2.5.1"}}
+web: {"http://192.0.2.5:3456/api/v1/projects/3/tasks?filter=done%20%3D%20false%20%26%26%20description%20like%20%22belay%3Awiki%3B%22":{"json":[]}}
+expect: {"requests":[{"method":"GET"}]}

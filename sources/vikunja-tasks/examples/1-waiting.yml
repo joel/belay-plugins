@@ -1,0 +1,7 @@
+name: makes a task for an update that waits
+ask: event
+settings: { server: "http://192.0.2.5:3456", project: 3 }
+secrets: { token: an-invented-token }
+event: {"type":"update.waiting","id":"w1","text":"Wiki 3.0.0 waits for you: it is a major version","data":{"from":"2.5.0","to":"3.0.0"}}
+web: {"http://192.0.2.5:3456/api/v1/projects/3/tasks?filter=description%20like%20%22event%3Aw1%3B%22":{"json":[]},"http://192.0.2.5:3456/api/v1/projects/3/tasks?filter=done%20%3D%20false%20%26%26%20description%20like%20%22belay%3Awiki%3B%22":{"json":[]},"PUT http://192.0.2.5:3456/api/v1/projects/3/tasks":{"status":201,"json":{"id":7}}}
+expect: {"requests":[{"method":"GET","headers":{"Authorization":"Bearer an-invented-token"}},{"method":"GET"},{"method":"PUT","json":{"title":"Wiki 3.0.0 waits for you: it is a major version"}}]}
