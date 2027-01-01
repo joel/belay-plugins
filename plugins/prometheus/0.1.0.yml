@@ -1,0 +1,9 @@
+source: https://github.com/joel/belay-plugins
+commit: dc9c41cb6b761e5912abb1e143a109c4495aaf9c
+path: sources/prometheus
+digest: sha256:48e7eefda0dfd87a99ab04f30d09e99060c5b4cefc7cccec49684b2ba71512bd
+publisher:
+  name: Belay
+  url: https://github.com/joel/belay-next
+review: ours
+added: '2027-01-01T18:31:29Z'

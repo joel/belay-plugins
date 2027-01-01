@@ -1,0 +1,9 @@
+source: https://github.com/joel/belay-plugins
+commit: dc9c41cb6b761e5912abb1e143a109c4495aaf9c
+path: sources/numbers
+digest: sha256:3d6a6511289ed2d0ffebfb3d1026dbd49cc684d8ad5417f1fc0fa8c6abaa9c94
+publisher:
+  name: Belay
+  url: https://github.com/joel/belay-next
+review: ours
+added: '2027-01-01T18:31:27Z'

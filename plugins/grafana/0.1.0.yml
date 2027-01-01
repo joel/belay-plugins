@@ -1,0 +1,9 @@
+source: https://github.com/joel/belay-plugins
+commit: dc9c41cb6b761e5912abb1e143a109c4495aaf9c
+path: sources/grafana
+digest: sha256:48366ed6c677676cb67de25efce65aaeaa1126c6b2751f03bdb6f912f549e515
+publisher:
+  name: Belay
+  url: https://github.com/joel/belay-next
+review: ours
+added: '2027-01-01T18:31:17Z'

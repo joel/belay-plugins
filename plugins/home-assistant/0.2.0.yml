@@ -1,0 +1,9 @@
+source: https://github.com/joel/belay-plugins
+commit: dc9c41cb6b761e5912abb1e143a109c4495aaf9c
+path: sources/home-assistant
+digest: sha256:899ccb5a150aa452dd2809f4c57e5522976a1f10338f68260b85055bfd93a22d
+publisher:
+  name: Belay
+  url: https://github.com/joel/belay-next
+review: ours
+added: '2027-01-01T18:31:20Z'
