@@ -1,0 +1,7 @@
+name: takes a list of plain numbers, and keeps 1.10 apart from 1.1
+ask: versions
+settings: { address: "https://example.org/versions.json", list: "*" }
+web:
+  https://example.org/versions.json: { body: '[1.9, 1.10, "1.1", "nightly"]' }
+expect:
+  versions: [{ version: "1.10" }, { version: "1.9" }, { version: "1.1" }]

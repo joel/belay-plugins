@@ -1,0 +1,7 @@
+name: says what is there when the version path is wrong
+ask: versions
+settings: { address: "https://example.org/r.json", list: "*", version: tag }
+web:
+  https://example.org/r.json: { json: [{ name: "1.0.0" }] }
+expect:
+  error: { message: "no version: in the first entry, version: tag finds nothing: the answer is an object with name" }

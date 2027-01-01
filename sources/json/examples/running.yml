@@ -1,0 +1,8 @@
+name: reads the number that runs
+ask: running
+settings: { address: "http://192.0.2.7/api/info", number: system.firmware }
+web:
+  http://192.0.2.7/api/info:
+    json: { system: { firmware: "7.16.2 (stable)" } }
+expect:
+  version: "7.16.2"

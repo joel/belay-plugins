@@ -1,0 +1,7 @@
+name: does not lose dates silently
+ask: versions
+settings: { address: "https://example.org/r.json", list: "*", version: tag, date: when }
+web:
+  https://example.org/r.json: { json: [{ tag: "1.0.0", when: 31.12.2026 }] }
+expect:
+  error: { retry: false }

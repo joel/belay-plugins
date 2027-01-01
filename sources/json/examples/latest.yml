@@ -1,0 +1,8 @@
+name: reads a single latest
+ask: versions
+settings: { address: "https://example.org/latest.json", version: version, link: notes_url }
+web:
+  https://example.org/latest.json:
+    json: { version: "4.2", notes_url: "https://example.org/notes/4.2" }
+expect:
+  versions: [{ version: "4.2", url: "https://example.org/notes/4.2" }]

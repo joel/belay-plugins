@@ -1,0 +1,7 @@
+name: does not call an empty list "no versions"
+ask: versions
+settings: { address: "https://example.org/r.json", list: "releases.*" }
+web:
+  https://example.org/r.json: { json: { releases: [] } }
+expect:
+  error: { message: "list: releases.* finds no entries" }

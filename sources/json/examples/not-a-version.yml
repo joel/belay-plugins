@@ -1,0 +1,7 @@
+name: refuses a running number that Belay cannot compare
+ask: running
+settings: { address: "https://example.org/r.json", number: version }
+web:
+  https://example.org/r.json: { json: { version: 2.0.0-rc1 } }
+expect:
+  error: { message: 'number: version is "2.0.0-rc1", not a version such as 1.2.3' }

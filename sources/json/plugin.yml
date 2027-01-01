@@ -1,0 +1,21 @@
+contract: "0.9"
+name: json
+version: 0.1.0
+title: JSON address
+about: Reads the versions that are out, or the one that runs, from any JSON address.
+homepage: https://joel.github.io/belay-plugins/
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [versions, running]
+
+settings:
+  address: { type: url, per: service, about: "the JSON address, such as https://example.org/releases.json" }
+  list: { per: service, optional: true, about: 'versions: where the entries are, such as releases.* or "*"; without it, the answer is one entry' }
+  version: { per: service, optional: true, about: "versions: where the number is in an entry, such as tag_name; without it, the entry or its name is the number" }
+  date: { per: service, optional: true, about: "versions: where the date is in an entry, such as published_at" }
+  link: { per: service, optional: true, about: "versions: where a web page about it is in an entry, such as html_url" }
+  number: { per: service, optional: true, about: "running: where the number is in the answer, such as data.version" }
+
+hosts: ["{address}"]

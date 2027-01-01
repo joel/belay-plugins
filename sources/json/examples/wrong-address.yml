@@ -1,0 +1,7 @@
+name: tells when there is nothing at the address
+ask: versions
+settings: { address: "https://example.org/r.json" }
+web:
+  https://example.org/r.json: { status: 404 }
+expect:
+  error: { message: "there is nothing at https://example.org/r.json. Check address", retry: false }

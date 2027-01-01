@@ -1,0 +1,5 @@
+name: asks for the place of the running number
+ask: running
+settings: { address: "https://example.org/r.json" }
+expect:
+  error: { message: "say where the number is, with number: such as number: version", retry: false }

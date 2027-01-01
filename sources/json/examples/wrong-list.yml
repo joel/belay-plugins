@@ -1,0 +1,7 @@
+name: says what is there when the list path is wrong
+ask: versions
+settings: { address: "https://example.org/r.json", list: "releases.*", version: tag }
+web:
+  https://example.org/r.json: { json: { items: [], total: 0 } }
+expect:
+  error: { message: "list: releases.* finds nothing: the answer is an object with items, total" }

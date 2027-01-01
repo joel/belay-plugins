@@ -1,0 +1,14 @@
+name: takes the names of an object as the versions
+ask: versions
+settings: { address: "https://example.org/index.json", list: "releases.*", date: date }
+web:
+  https://example.org/index.json:
+    json:
+      releases:
+        "1.4.0": { date: "2026-10-01" }
+        "1.5.0": { date: "2026-12-01" }
+        next: { date: "2026-12-30" }
+expect:
+  versions:
+    - { version: "1.5.0", published: "2026-12-01T00:00:00Z" }
+    - { version: "1.4.0", published: "2026-10-01T00:00:00Z" }

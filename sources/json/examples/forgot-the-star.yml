@@ -1,0 +1,7 @@
+name: asks for the star after a list
+ask: versions
+settings: { address: "https://example.org/r.json", list: releases, version: tag }
+web:
+  https://example.org/r.json: { json: { releases: [{ tag: "1.0.0" }] } }
+expect:
+  error: { message: "list: releases is a list. Write releases.* to take every entry", retry: false }
