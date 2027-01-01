@@ -1,0 +1,9 @@
+name: never takes no data for a yes, and never says broken for it
+ask: check
+settings: { server: "http://192.0.2.5:9090", query: "up{job=\"wiki\"}", must: "== 1", otherwise: broken }
+web:
+  "http://192.0.2.5:9090/api/v1/query?query=up%7Bjob%3D%22wiki%22%7D":
+    json: { status: success, data: { resultType: vector, result: [] } }
+expect:
+  state: wait
+  why: 'Prometheus has no data for up{job="wiki"}'

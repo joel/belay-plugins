@@ -1,0 +1,22 @@
+contract: "0.9"
+name: prometheus
+version: 0.1.0
+title: Prometheus
+about: Holds an update to a PromQL query, such as an error rate under 1 %, before and after.
+homepage: https://joel.github.io/belay-plugins/
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [check]
+
+settings:
+  server: { type: url, about: "the address of Prometheus, such as http://192.0.2.5:9090" }
+  query: { per: service, about: "a PromQL query that gives numbers, without the comparison, such as min(up{job='wiki'})" }
+  must: { per: service, about: "what every number must be, such as \"< 0.01\" or \"== 1\"" }
+  otherwise: { type: choice, choices: [wait, broken], default: wait, per: service, about: "when a number is wrong: wait asks again, broken ends the waiting at once" }
+
+hosts: ["{server}"]
+
+secrets:
+  authorization: { optional: true, about: "only when Prometheus wants a login: the whole header value, such as Basic dXNlcjpwYXNz or Bearer …" }

@@ -1,0 +1,5 @@
+name: says how to write 'must'
+ask: check
+settings: { server: "http://192.0.2.5:9090", query: up, must: "under 1%" }
+expect:
+  error: { retry: false }

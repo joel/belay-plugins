@@ -1,0 +1,9 @@
+name: asks for a login when there is none
+ask: check
+settings: { server: "http://192.0.2.5:9090", query: "up{job=\"wiki\"}", must: "== 1" }
+web:
+  "http://192.0.2.5:9090/api/v1/query?query=up%7Bjob%3D%22wiki%22%7D":
+    status: 401
+    body: Unauthorized
+expect:
+  error: { message: "Prometheus wants a login. Give the secret 'authorization'", retry: false }

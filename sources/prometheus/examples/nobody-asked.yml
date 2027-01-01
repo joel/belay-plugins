@@ -1,0 +1,8 @@
+name: waits while nobody uses the service and the rate is 0/0
+ask: check
+settings: { server: "http://192.0.2.5:9090", query: "sum(rate(http_requests_total{job=\"wiki\",code=~\"5..\"}[5m])) / sum(rate(http_requests_total{job=\"wiki\"}[5m]))", must: "< 0.01" }
+web:
+  "http://192.0.2.5:9090/api/v1/query?query=sum%28rate%28http_requests_total%7Bjob%3D%22wiki%22%2Ccode%3D%7E%225..%22%7D%5B5m%5D%29%29%20%2F%20sum%28rate%28http_requests_total%7Bjob%3D%22wiki%22%7D%5B5m%5D%29%29":
+    json: { status: success, data: { resultType: vector, result: [{ metric: {}, value: [1799578800, "NaN"] }] } }
+expect:
+  state: wait

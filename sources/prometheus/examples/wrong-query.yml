@@ -1,0 +1,9 @@
+name: shows what Prometheus says about a wrong query
+ask: check
+settings: { server: "http://192.0.2.5:9090", query: "up{job=", must: "== 1" }
+web:
+  "http://192.0.2.5:9090/api/v1/query?query=up%7Bjob%3D":
+    status: 400
+    json: { status: error, errorType: bad_data, error: "1:8: parse error: unexpected end of input" }
+expect:
+  error: { message: "Prometheus cannot run the query: 1:8: parse error: unexpected end of input", retry: false }

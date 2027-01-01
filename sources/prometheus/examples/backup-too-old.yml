@@ -1,0 +1,8 @@
+name: says broken at once when the owner wants that
+ask: check
+settings: { server: "http://192.0.2.5:9090", query: "time() - backup_last_success_timestamp_seconds{job=\"wiki\"}", must: "< 93600", otherwise: broken }
+web:
+  "http://192.0.2.5:9090/api/v1/query?query=time%28%29%20-%20backup_last_success_timestamp_seconds%7Bjob%3D%22wiki%22%7D":
+    json: { status: success, data: { resultType: vector, result: [{ metric: {}, value: [1799578800, "100000"] }] } }
+expect:
+  state: broken
