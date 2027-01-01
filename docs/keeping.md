@@ -23,10 +23,10 @@ Commit and push to `main`. Every Belay has it within a day. `withdrawn` is for v
 
 ## The key
 
-The list is signed with a key that exists only as the secret `REGISTRY_KEY` of the environment `signing`, which only `main` can use. A second key lies offline with the owner. Every Belay trusts both from the start.
+The list is signed with the secret `REGISTRY_KEY` of the environment `signing`, which only `main` can use. Nobody can read it back from there. The owner keeps a second key away from GitHub. Every Belay trusts both from the start.
 
 - **Lost?** Put the second key into the secret. Everything goes on. Make a new second key, and bring it into the next release of Belay.
-- **Stolen?** The same, and quickly. Then release a Belay that does not know the stolen key any more, and say so to everybody: until they update, the thief can sign lists for them, if he can also bring them to the address of this registry.
+- **Stolen?** The same, and quickly. Then release a Belay that does not know the stolen key any more, and say so to everybody: until they update, the thief can sign lists for them, if they can also bring them to the address of this registry.
 
 ## Every week
 
