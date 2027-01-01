@@ -1,0 +1,9 @@
+source: https://github.com/joel/belay-plugins
+commit: 42a82c5a3f519c351c2f24ddf69c5df02ef93a22
+path: sources/end-of-life
+digest: sha256:c3cf39e5734e0d40e17c8606f36ef54061de147eb8d09e81134146f341c858c5
+publisher:
+  name: Belay
+  url: https://github.com/joel/belay-next
+review: ours
+added: '2027-01-01T19:13:46Z'

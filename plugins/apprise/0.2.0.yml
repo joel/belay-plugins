@@ -1,0 +1,9 @@
+source: https://github.com/joel/belay-plugins
+commit: 42a82c5a3f519c351c2f24ddf69c5df02ef93a22
+path: sources/apprise
+digest: sha256:5d0def1c42d1bbdb3fee6b4328175e3d32412055a265f2033b724fcbad1ac89d
+publisher:
+  name: Belay
+  url: https://github.com/joel/belay-next
+review: ours
+added: '2027-01-01T19:13:44Z'
