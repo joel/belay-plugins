@@ -53,8 +53,9 @@ end
 
 # The version ranges of one entry, changed only where the meaning stays the same.
 class Ranges
-  PLAIN = /\A(?:>=|=)?\s*v?(\d+(?:\.\d+){0,3})(?:-[0-9A-Za-z.]+)?\z/
-  ONLY_A_START = /\A>=?\s*v?(\d+(?:\.\d+){0,3})(?:-[0-9A-Za-z.]+)?\z/
+  ENDING = /(?:-[0-9A-Za-z.]+|[ab]\d+)?/ # such as -rc.1, or b12 as Python writes it
+  PLAIN = /\A(?:>=|=)?\s*v?(\d+(?:\.\d+){0,3})#{ENDING}\z/
+  ONLY_A_START = /\A>=?\s*v?(\d+(?:\.\d+){0,3})#{ENDING}\z/
 
   # Belay reads no "-ea". For a version that it can compare, ">= 3.7.0-ea.1" is ">= 3.7.0".
   EARLY_START = /\A(>=\s*v?\d+(?:\.\d+){0,3})-ea\.\d+(?=\s*,\s*<=?\s*v?\d+(?:\.\d+){0,3}\z)/
@@ -71,7 +72,11 @@ class Ranges
     @written.gsub("≤", "<=").gsub("≥", ">=").split("||").map(&:strip).reject(&:empty?).map { closed(spelled(it)) }
   end
 
-  def fixed = @patched
+  # Only what looks like a version, and no commit or "main@…".
+  def fixed = @patched.grep(/\d+\.\d+/).grep_v(/@/)
+
+  # Nobody says where this ends. Then the repair of another package must not count for it.
+  def open? = fixed.empty? && !@written.match?(/<|≤|\s(?:-|to|through)\s/)
 
   private
 
@@ -108,7 +113,7 @@ class Advice
     affected = ranges.flat_map(&:affected).uniq
     # Belay reads 20 ranges for one warning. Leaving some out would look like "not affected".
     affected = ["unknown"] if affected.size > 20
-    fixed = ranges.flat_map(&:fixed).uniq.grep(/\d+\.\d+/).grep_v(/@/)
+    fixed = ranges.any?(&:open?) ? [] : ranges.flat_map(&:fixed).uniq
     names = @entries.filter_map { it.dig("package", "name").to_s.strip }.reject(&:empty?).uniq
     severity = @advisory["severity"]
     {id: @advisory.fetch("ghsa_id"), kind: "security", severity: (severity if SEVERITIES.include?(severity)),

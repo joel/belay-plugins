@@ -1,0 +1,14 @@
+name: names a repair only when every package has one
+ask: warnings
+settings: { repo: team/wiki }
+web:
+  https://api.github.com/repos/team/wiki/security-advisories?state=published&sort=published&direction=desc&per_page=100:
+    json:
+      - { ghsa_id: GHSA-aaaa-aaaa-aaaa, summary: One of two is repaired, severity: high, state: published, vulnerabilities: [{ package: { name: wiki }, vulnerable_version_range: "2.3.0", patched_versions: "2.4.0" }, { package: { name: wiki-search }, vulnerable_version_range: "2.3.0", patched_versions: "" }] }
+      - { ghsa_id: GHSA-bbbb-bbbb-bbbb, summary: Both are repaired, severity: high, state: published, vulnerabilities: [{ package: { name: wiki }, vulnerable_version_range: "2.3.0", patched_versions: "2.4.0" }, { package: { name: wiki-search }, vulnerable_version_range: "2.3.0", patched_versions: "2.4.1, main@c5450fb" }] }
+      - { ghsa_id: GHSA-cccc-cccc-cccc, summary: A beta as Python writes it, severity: critical, state: published, vulnerabilities: [{ package: { name: wiki }, vulnerable_version_range: ">= 2.9.0b12", patched_versions: "2.10.6" }] }
+expect:
+  warnings:
+    - { id: GHSA-aaaa-aaaa-aaaa, affected: ["2.3.0"], fixed: null }
+    - { id: GHSA-bbbb-bbbb-bbbb, affected: ["2.3.0"], fixed: ["2.4.0", "2.4.1"] }
+    - { id: GHSA-cccc-cccc-cccc, affected: [">= 2.9.0b12, < 2.10.6"], fixed: ["2.10.6"] }

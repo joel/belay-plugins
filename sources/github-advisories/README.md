@@ -54,14 +54,14 @@ An advisory can name several packages. Left out are those that are clearly somet
 Ranges are passed on as the project wrote them. These changes keep their meaning:
 
 - `a || b` becomes two ranges, `≤` and `≥` become `<=` and `>=`, `a through b` becomes `a - b`.
-- A start such as `>= 3.7.0-ea.1` before a plain end becomes `>= 3.7.0`, because Belay does not know `-ea`.
+- A start such as `>= 3.7.0-ea.1` before a plain end becomes `>= 3.7.0`, because Belay 1.1.0 does not know `-ea`.
 - No range at all becomes `unknown`.
 
 One change is an interpretation, and it is the only one:
 
 - **A start without an end**, such as `>= 12.0.0` with "patched versions: 12.0.2", gets the end `< 12.0.2`. As written, it would warn about every version to come. With several patched versions, such as `9.2.10, 9.3.4`, the highest is the end, so a patched older line can still be warned about. This trusts the project's "patched versions".
 
-A bare version, such as `10.0.17`, is not turned into "exactly this one": the writer often means "I tested this one".
+A bare version, such as `10.0.17`, is not turned into "exactly this one": the writer often means "I tested this one". From 1.1.1 on, Belay looks at the patched versions in such a case: whoever runs one as new as all of them is not meant. When one of the packages has no patched version and no end, the plugin names none at all, so that the repair of one does not hide the hole of another.
 
 ## Good to know
 
