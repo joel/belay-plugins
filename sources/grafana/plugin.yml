@@ -1,0 +1,21 @@
+contract: "0.9"
+name: grafana
+version: 0.1.0
+title: Grafana
+about: Marks each update in your Grafana graphs, as a region from its start to its end where it can.
+homepage: https://joel.github.io/belay-plugins/
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [event]
+events: [update.started, update.installed, update.refused, update.caught, service.went_back]
+
+settings:
+  server: { type: url, about: "the address of Grafana, such as http://192.0.2.5:3000" }
+  dashboard: { optional: true, about: "the UID of the one dashboard to write on, such as belay. Without it, marks belong to the whole organisation" }
+
+hosts: ["{server}"]
+
+secrets:
+  token: { about: "a token of a service account. With 'dashboard': role None and Edit on that dashboard. Without: role Editor" }

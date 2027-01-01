@@ -1,0 +1,9 @@
+name: does not try again with a wrong token
+ask: event
+settings: { server: "http://192.0.2.5:3000", dashboard: belay }
+secrets: { token: an-invented-token }
+event: { type: update.installed, subject: wiki, text: "Wiki runs 1.25.0 now." }
+web:
+  "http://192.0.2.5:3000/api/annotations?type=annotation&limit=100&tags=belay&tags=service%3Awiki&dashboardUID=belay": { status: 401, json: { message: Invalid API key } }
+expect:
+  error: { message: Grafana does not accept the token. Make a new one for the service account, retry: false }

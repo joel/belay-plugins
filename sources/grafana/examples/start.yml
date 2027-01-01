@@ -1,0 +1,14 @@
+name: marks the start of an update
+ask: event
+settings: { server: "http://192.0.2.5:3000", dashboard: belay }
+secrets: { token: an-invented-token }
+event: { type: update.started, subject: wiki, text: "Wiki is being updated." }
+web:
+  "http://192.0.2.5:3000/api/annotations?type=annotation&limit=100&tags=belay&tags=service%3Awiki&dashboardUID=belay": { json: [] }
+  POST http://192.0.2.5:3000/api/annotations: { json: { id: 7, message: Annotation added } }
+expect:
+  requests:
+    - method: GET
+    - method: POST
+      headers: { Authorization: Bearer an-invented-token }
+      json: { time: 1799578800000, dashboardUID: belay, text: Wiki is being updated., tags: [belay, "service:wiki", "result:started", "belay-event:01890a5d-ac96-774b-bcce-b302099a8057"] }

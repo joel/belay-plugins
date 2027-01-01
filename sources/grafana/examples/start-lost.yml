@@ -1,0 +1,13 @@
+name: makes no region across an end that is already there
+ask: event
+settings: { server: "http://192.0.2.5:3000", dashboard: belay }
+secrets: { token: an-invented-token }
+event: { type: update.caught, subject: wiki, text: "Wiki is back on 1.24.0." }
+web:
+  "http://192.0.2.5:3000/api/annotations?type=annotation&limit=100&tags=belay&tags=service%3Awiki&dashboardUID=belay": { json: [{ id: 3, time: 1799577900000, timeEnd: 1799577900000, tags: [belay, "service:wiki", "result:started"] }, { id: 4, time: 1799578200000, timeEnd: 1799578200000, tags: [belay, "service:wiki", "result:installed"] }] }
+  POST http://192.0.2.5:3000/api/annotations: { json: { id: 7, message: Annotation added } }
+expect:
+  requests:
+    - method: GET
+    - method: POST
+      json: { time: 1799578800000, text: Wiki is back on 1.24.0. }
