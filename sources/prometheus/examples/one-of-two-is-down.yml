@@ -6,4 +6,4 @@ web:
     json: { status: success, data: { resultType: vector, result: [{ metric: { instance: "a.example.org:9100" }, value: [1799578800, "1"] }, { metric: { instance: "b.example.org:9100" }, value: [1799578800, "0"] }] } }
 expect:
   state: wait
-  why: 'up{job="wiki"} is 0 for {instance="b.example.org:9100"}, and it must be == 1'
+  why: 'it is 0 for {instance="b.example.org:9100"}, and it must be == 1: up{job="wiki"}'

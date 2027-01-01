@@ -1,0 +1,5 @@
+name: refuses a comparison that would hide the instance that is down
+ask: check
+settings: { server: "http://192.0.2.5:9090", query: 'up{job="wiki"} == 1', must: "== 1" }
+expect:
+  error: { message: "'query' compares, which hides the numbers that are wrong. Move the comparison into 'must': up{job=\"wiki\"} == 1", retry: false }

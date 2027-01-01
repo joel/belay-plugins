@@ -67,6 +67,14 @@ class Condition
   end
 end
 
+# "up == 1" drops the series that are not 1, and what is left would pass. A comparison inside brackets, as in
+# count(up == 1), counts something on purpose.
+def filters?(query)
+  rest = query.gsub(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`/, "").gsub(/\{[^}]*\}/, "")
+  nil while rest.gsub!(/\([^()]*\)/, "")
+  rest.match?(/(==|!=|<=|>=|<|>)(?!=|\s*bool\b)/)
+end
+
 def series_in(body)
   data = JSON.parse(body).fetch("data")
   case data.fetch("resultType")
@@ -89,6 +97,8 @@ server, query, must, otherwise = ask["settings"].values_at("server", "query", "m
 condition = Condition.new(must)
 give_up("'must' is #{must.inspect}. Write a comparison and a number, such as \"< 0.01\" or \"== 1\"", again: false) unless condition.readable?
 
+give_up("'query' compares, which hides the numbers that are wrong. Move the comparison into 'must': #{query}", again: false) if filters?(query)
+
 # %20 and not "+", which is how Belay wants spaces.
 url = "#{server}/api/v1/query?query=#{URI.encode_uri_component(query)}"
 login = ask["secrets"]["authorization"]
@@ -107,10 +117,11 @@ series = series_in(reply["body"])
 verdict("wait", "Prometheus has no data for #{query}") if series.empty?
 
 missing = series.find { |one| one.number.nan? }
-verdict("wait", "#{query} gives no number (NaN)#{missing.name}, such as a division of nothing by nothing") if missing
+verdict("wait", "no number (NaN)#{missing.name}, such as nothing divided by nothing: #{query}") if missing
 
 wrong = series.reject { |one| condition.holds?(one.number) }
 verdict("ok") if wrong.empty?
 
 more = (wrong.size > 1) ? " (and #{wrong.size - 1} more)" : ""
-verdict(otherwise, "#{query} is #{wrong.first.shown}#{wrong.first.name}#{more}, and it must be #{condition}")
+# The query comes last: Belay cuts a long sentence.
+verdict(otherwise, "it is #{wrong.first.shown}#{wrong.first.name}#{more}, and it must be #{condition}: #{query}")

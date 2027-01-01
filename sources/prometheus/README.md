@@ -61,8 +61,9 @@ does not give it the time to notice.
 
 ## Usual mistakes
 
-- **The comparison in the query.** `up == 1` drops the instances that are down, and what is left looks well. Write
-  `up` and `must: "== 1"`.
+- **The comparison in the query.** `up == 1` drops the instances that are down, and what is left looks well. The
+  plugin refuses it: write `up` and `must: "== 1"`. It does not look inside brackets, where `count(up == 1)` is
+  meant so, and `(up == 1)` would slip through.
 - **No errors yet.** A counter for errors often does not exist before the first error. Without `or vector(0)` the
   query has no data, and the check waits for ever.
 - **Nobody is there.** Without any request the rate is 0 divided by 0, and the check waits. If your service is idle
