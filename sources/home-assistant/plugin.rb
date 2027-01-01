@@ -58,13 +58,13 @@ def attributes(server, token, entity)
     nil
   end
   give_up("#{server} sent something that is not a state. Is it the address of Home Assistant?") unless state.is_a?(Hash) && state["attributes"].is_a?(Hash)
-  give_up("#{entity} is #{state["state"]}. Is its device switched on and connected?") if %w[unavailable unknown].include?(state["state"])
-
-  state["attributes"]
+  # "unknown" alone says little: one version may be missing while the other is there.
+  {"state" => state["state"]}.merge(state["attributes"])
 end
 
 def number(attributes, name, entity)
   value = attributes[name]
+  give_up("#{entity} is unavailable. Is its device switched on and connected?") if value.to_s.empty? && attributes["state"] == "unavailable"
   give_up("#{entity} has no #{name.tr("_", " ")}") if value.to_s.empty?
   give_up("#{entity} has the #{name.tr("_", " ")} #{value.to_s[0, 60].inspect}, which Belay cannot compare", again: false) unless value.to_s.match?(NUMBER)
 

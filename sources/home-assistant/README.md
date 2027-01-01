@@ -12,7 +12,7 @@ Tells [Home Assistant](https://www.home-assistant.io) what Belay did: as a notif
 
 A long-lived access token. In Home Assistant, open your profile, then *Security*, then *Long-lived access tokens*. The token can do everything that its user can, so make a user of its own.
 
-A user without administrator rights is enough for notifications and for reading update entities. With `send: event` Home Assistant wants an administrator to fire an event.
+A user without administrator rights is enough for notifications and for reading update entities. With `send: event`, Home Assistant may want the user to be an administrator.
 
 ## Settings
 

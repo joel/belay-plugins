@@ -1,0 +1,8 @@
+name: reads what runs, also when no newest version is known
+ask: running
+settings: { server: "https://home.example.org", entity: update.plug_firmware }
+secrets: { token: an-invented-token }
+web:
+  https://home.example.org/api/states/update.plug_firmware: { json: { state: "unknown", attributes: { installed_version: "1.0", latest_version: null } } }
+expect:
+  version: "1.0"

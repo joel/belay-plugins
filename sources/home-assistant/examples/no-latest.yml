@@ -3,6 +3,6 @@ ask: versions
 settings: { server: "https://home.example.org", entity: update.plug_firmware }
 secrets: { token: an-invented-token }
 web:
-  https://home.example.org/api/states/update.plug_firmware: { json: { state: "off", attributes: { installed_version: "1.0", latest_version: null } } }
+  https://home.example.org/api/states/update.plug_firmware: { json: { state: "unknown", attributes: { installed_version: "1.0", latest_version: null } } }
 expect:
   error: { message: update.plug_firmware has no latest version }
