@@ -1,0 +1,21 @@
+contract: "0.10"
+name: github-advisories
+version: 0.1.0
+title: GitHub security advisories
+about: Warns about the security holes that a project has published in its own GitHub repository.
+homepage: https://joel.github.io/belay-plugins/
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [warnings]
+
+settings:
+  repo: { per: service, from: github, about: "owner/repository, such as team/wiki" }
+  packages: { per: service, optional: true, about: 'the only packages that are your server, such as "Server, *Nextcloud Server"; * stands for anything' }
+  other_packages: { per: service, optional: true, about: 'packages that are not your server, such as "Deck, Mail"' }
+
+hosts: [api.github.com]
+
+secrets:
+  token: { optional: true, about: "without it GitHub allows 60 requests an hour; a fine-grained token with read access to public repositories only, and no other permission" }

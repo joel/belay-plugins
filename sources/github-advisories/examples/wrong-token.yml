@@ -1,0 +1,10 @@
+name: does not try again with a token that GitHub refuses
+ask: warnings
+settings: { repo: team/wiki }
+secrets: { token: an-invented-token }
+web:
+  https://api.github.com/repos/team/wiki/security-advisories?state=published&sort=published&direction=desc&per_page=100:
+    status: 401
+    json: { message: "refused" }
+expect:
+  error: { message: "GitHub does not accept the token. Make a new one, or remove it from belay.yml", retry: false }

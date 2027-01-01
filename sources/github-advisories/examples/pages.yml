@@ -1,0 +1,15 @@
+name: follows the next page, and shows the token to GitHub only
+ask: warnings
+settings: { repo: team/wiki }
+secrets: { token: an-invented-token }
+web:
+  https://api.github.com/repos/team/wiki/security-advisories?state=published&sort=published&direction=desc&per_page=100:
+    headers: { link: '<https://api.github.com/repositories/1/security-advisories?per_page=100&after=abc>; rel="next"' }
+    json: [{ ghsa_id: GHSA-aaaa-bbbb-0001, summary: Invented hole 1, state: published, vulnerabilities: [{ package: { name: wiki }, vulnerable_version_range: "< 3.0.0" }] }]
+  https://api.github.com/repositories/1/security-advisories?per_page=100&after=abc:
+    json: [{ ghsa_id: GHSA-aaaa-bbbb-0002, summary: Invented hole 2, state: published, vulnerabilities: [{ package: { name: wiki }, vulnerable_version_range: "< 2.0.0" }] }]
+expect:
+  warnings: [{ id: GHSA-aaaa-bbbb-0001 }, { id: GHSA-aaaa-bbbb-0002 }]
+  requests:
+    - headers: { Authorization: Bearer an-invented-token }
+    - headers: { Authorization: Bearer an-invented-token }

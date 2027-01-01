@@ -1,0 +1,17 @@
+name: finds the advisories about the server, and leaves out what is about something else
+ask: warnings
+settings: { repo: team/wiki }
+web:
+  https://api.github.com/repos/team/wiki/security-advisories?state=published&sort=published&direction=desc&per_page=100:
+    file: advisories.json
+expect:
+  warnings:
+    - { id: GHSA-aaaa-bbbb-0001, kind: security, severity: high, package: wiki, affected: [">= 3.0.0, < 3.8.2"], fixed: ["3.8.2"] }
+    - { id: GHSA-aaaa-bbbb-0002, affected: [">= 2.0.0, < 3.7.1"], fixed: ["3.7.1", "2.9.4"] }
+    - { id: GHSA-aaaa-bbbb-0003, package: team/wiki, affected: [">= 3.0.0, < 3.4.1", "= 3.5.0"] }
+    - { id: GHSA-aaaa-bbbb-0004, affected: ["<= 3.6.0"] }
+    - { id: GHSA-aaaa-bbbb-0007, title: Security advisory GHSA-aaaa-bbbb-0007, affected: [unknown] }
+    - { id: GHSA-aaaa-bbbb-0008, affected: ["3.2.1"] }
+    - { id: GHSA-aaaa-bbbb-0009, affected: [unknown], fixed: ["3.9.0"] }
+    - { id: GHSA-aaaa-bbbb-0010, affected: [">= v3.7.0, <= v3.7.4"] }
+    - { id: GHSA-aaaa-bbbb-0011, affected: ["2.0.0-rc1 - 2.14.19"] }

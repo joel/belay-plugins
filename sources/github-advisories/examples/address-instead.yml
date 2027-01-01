@@ -1,0 +1,5 @@
+name: wants owner/repository, not an address
+ask: warnings
+settings: { repo: "https://github.com/team/wiki" }
+expect:
+  error: { message: 'repo must be owner/repository, such as team/wiki, and not "https://github.com/team/wiki"', retry: false }

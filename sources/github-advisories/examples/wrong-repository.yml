@@ -1,0 +1,9 @@
+name: says how to write the repository when GitHub does not know it
+ask: warnings
+settings: { repo: team/wiki }
+web:
+  https://api.github.com/repos/team/wiki/security-advisories?state=published&sort=published&direction=desc&per_page=100:
+    status: 404
+    json: { message: "refused" }
+expect:
+  error: { message: "there is no repository team/wiki on GitHub, or it is private. Write owner/repository as in its address", retry: false }

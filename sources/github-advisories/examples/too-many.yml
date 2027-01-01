@@ -1,0 +1,10 @@
+name: asks for a token when the hour is used up
+ask: warnings
+settings: { repo: team/wiki }
+web:
+  https://api.github.com/repos/team/wiki/security-advisories?state=published&sort=published&direction=desc&per_page=100:
+    status: 403
+    headers: { x-ratelimit-remaining: '0' }
+    json: { message: "refused" }
+expect:
+  error: { message: "GitHub allows 60 requests an hour without a token, and they are used up. Add a token for github-advisories in belay.yml", retry: true }

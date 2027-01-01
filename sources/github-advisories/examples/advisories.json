@@ -1,0 +1,239 @@
+[
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0001",
+  "summary": "Invented hole 1",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-19T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0001",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "wiki"
+    },
+    "vulnerable_version_range": ">= 3.0.0, < 3.8.2",
+    "patched_versions": "3.8.2",
+    "vulnerable_functions": []
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "wiki-cli"
+    },
+    "vulnerable_version_range": "< 1.4.0",
+    "patched_versions": "1.4.0",
+    "vulnerable_functions": []
+   },
+   {
+    "package": {
+     "ecosystem": "android",
+     "name": "Wiki for Android"
+    },
+    "vulnerable_version_range": "< 9.0.0",
+    "patched_versions": "9.0.0",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0002",
+  "summary": "Invented hole 2",
+  "severity": null,
+  "state": "published",
+  "published_at": "2026-12-18T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0002",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "go",
+     "name": "team/wiki"
+    },
+    "vulnerable_version_range": ">= 2.0.0",
+    "patched_versions": "3.7.1, 2.9.4",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0003",
+  "summary": "Invented hole 3",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-17T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0003",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "go",
+     "name": "team/wiki"
+    },
+    "vulnerable_version_range": ">= 3.0.0, < 3.4.1 || = 3.5.0",
+    "patched_versions": "3.4.1, 3.5.1",
+    "vulnerable_functions": []
+   },
+   {
+    "package": {
+     "ecosystem": "go",
+     "name": "Go"
+    },
+    "vulnerable_version_range": "< 1.24.0",
+    "patched_versions": "1.24.0",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0004",
+  "summary": "Invented hole 4",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-16T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0004",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "",
+     "name": ""
+    },
+    "vulnerable_version_range": "≤ 3.6.0",
+    "patched_versions": "",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0005",
+  "summary": "Invented hole 5",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-15T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0005",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "ios",
+     "name": "Wiki"
+    },
+    "vulnerable_version_range": "< 5.0.0",
+    "patched_versions": "5.0.0",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0006",
+  "summary": "Invented hole 6",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-14T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0006",
+  "withdrawn_at": "2026-12-30T00:00:00Z",
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "wiki"
+    },
+    "vulnerable_version_range": "< 9.0.0",
+    "patched_versions": "9.0.0",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0007",
+  "summary": "",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-13T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0007",
+  "withdrawn_at": null,
+  "vulnerabilities": []
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0008",
+  "summary": "Invented hole 8",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-12T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0008",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "wiki"
+    },
+    "vulnerable_version_range": "3.2.1",
+    "patched_versions": null,
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0009",
+  "summary": "Invented hole 9",
+  "severity": "high",
+  "state": "published",
+  "published_at": "2026-12-11T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0009",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "wiki"
+    },
+    "vulnerable_version_range": null,
+    "patched_versions": "3.9.0",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0010",
+  "summary": "Invented hole 10",
+  "severity": null,
+  "state": "published",
+  "published_at": "2026-12-18T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0002",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "go",
+     "name": "team/wiki"
+    },
+    "vulnerable_version_range": ">= v3.7.0-ea.1, <= v3.7.4",
+    "patched_versions": "v3.7.5",
+    "vulnerable_functions": []
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0011",
+  "summary": "Invented hole 11",
+  "severity": null,
+  "state": "published",
+  "published_at": "2026-12-18T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0002",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "go",
+     "name": "team/wiki"
+    },
+    "vulnerable_version_range": "2.0.0-rc1 through 2.14.19",
+    "patched_versions": "3.0.0",
+    "vulnerable_functions": []
+   }
+  ]
+ }
+]

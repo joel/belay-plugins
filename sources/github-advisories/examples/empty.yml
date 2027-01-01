@@ -1,0 +1,7 @@
+name: says nothing when the project has published nothing
+ask: warnings
+settings: { repo: team/wiki }
+web:
+  https://api.github.com/repos/team/wiki/security-advisories?state=published&sort=published&direction=desc&per_page=100: { json: [] }
+expect:
+  warnings: []
