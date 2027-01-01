@@ -1,0 +1,7 @@
+name: writes nothing when a stop has no service
+ask: event
+settings: { server: "http://192.0.2.5:3456", project: 3 }
+secrets: { token: an-invented-token }
+event: {"type":"updates.halted","id":"h2","subject":null,"text":"Belay cannot store anything."}
+web: {}
+expect: {"requests":[]}

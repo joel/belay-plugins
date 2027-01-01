@@ -1,0 +1,29 @@
+contract: "0.10"
+name: vikunja-tasks
+version: 0.1.0
+title: Vikunja tasks
+about: Puts a task on your Vikunja list when Belay needs you, and ticks it off when the version is in, skipped or repaired.
+homepage: https://joel.github.io/belay-plugins/plugins/vikunja-tasks.html
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [event]
+events:
+  - update.waiting
+  - update.skipped
+  - update.installed
+  - update.refused
+  - update.caught
+  - service.stayed
+  - updates.halted
+  - updates.resumed
+
+settings:
+  server: { type: url, about: "the address of Vikunja without /api, such as https://tasks.example.org" }
+  project: { type: number, about: "the number of the project for the tasks, as its address shows it: /projects/3" }
+
+hosts: ["{server}"]
+
+secrets:
+  token: { about: "a Vikunja API token (Settings, API Tokens) with Tasks: read all, create, update, and Task comments: read all, create" }

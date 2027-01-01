@@ -1,0 +1,7 @@
+name: makes no second task when the event comes again
+ask: event
+settings: { server: "http://192.0.2.5:3456", project: 3 }
+secrets: { token: an-invented-token }
+event: {"type":"update.waiting","id":"w1","text":"Wiki 3.0.0 waits for you: it is a major version","data":{"to":"3.0.0"}}
+web: {"http://192.0.2.5:3456/api/v1/projects/3/tasks?filter=description%20like%20%22event%3Aw1%3B%22":{"json":[{"id":7,"title":"Wiki 3.0.0 waits for you: it is a major version","done":true,"description":"<p>x</p><p>Belay belay:wiki; event:w1; time:2027-01-10T10:00:00Z; to:3.0.0;</p>"}]}}
+expect: {"requests":[{"method":"GET"}]}

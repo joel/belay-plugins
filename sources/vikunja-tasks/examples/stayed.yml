@@ -1,0 +1,7 @@
+name: makes a task when going back failed
+ask: event
+settings: { server: "http://192.0.2.5:3456", project: 3 }
+secrets: { token: an-invented-token }
+event: {"type":"service.stayed","id":"y1","text":"Wiki stays on 3.0.0. Going back failed.","data":{"to":"2.5.0"}}
+web: {"http://192.0.2.5:3456/api/v1/projects/3/tasks?filter=description%20like%20%22event%3Ay1%3B%22":{"json":[]},"http://192.0.2.5:3456/api/v1/projects/3/tasks?filter=done%20%3D%20false%20%26%26%20description%20like%20%22stuck%3Awiki%3B%22":{"json":[]},"PUT http://192.0.2.5:3456/api/v1/projects/3/tasks":{"status":201,"json":{"id":7}}}
+expect: {"requests":[{"method":"GET"},{"method":"GET"},{"method":"PUT","json":{"title":"Wiki stays on 3.0.0. Going back failed."}}]}
