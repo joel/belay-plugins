@@ -37,7 +37,7 @@ services:
 ## Good to know
 
 - Belay compares the ranges with the version of the service, which comes from the tag of its image. Write a `product` only when both count the same way: the PostgreSQL 17 inside an image with its own numbers cannot be seen.
-- A line `17` means `>= 17, < 18`, a line `3.5` means `>= 3.5, < 3.6`. Where a product has `9.6` beside `9`, the line `9` ends before 9.6.
+- A line `17` means `>= 17, < 18`, a line `3.5` means `>= 3.5, < 3.6`. Where a product has `9.6` beside `9`, the line `9` leaves 9.6 out: `>= 9, < 9.6` and `>= 9.7, < 10`.
 - Lines with names that are no numbers, such as `11-26h2`, are left out. The newest 300 count.
 - One request for most images. Others need the list of all identifiers too (about 170 KB, once a day for each such service).
 

@@ -109,14 +109,29 @@ class Lines
     return unless day.is_a?(String) && name.match?(NUMBERS)
 
     {id: "eol-#{@id}-#{name}", kind: "end_of_life", title: "#{@label} #{name} gets no more updates after #{day}",
-     url: @url, affected: [">= #{name}, < #{upper(name)}"], on: day}.compact
+     url: @url, affected: ranges(name), on: day}.compact
   end
 
-  # "3.5" ends before "3.6". Where a product also has "8.1" beside "8", the line "8" ends there.
-  def upper(name)
-    inner = @names.select { it.start_with?("#{name}.") }.min_by { Gem::Version.new(it) }
-    return inner if inner && inner != "#{name}.0"
+  # "3.5" ends before "3.6". Where a product also has "9.6" beside "9", the line "9" leaves exactly that
+  # line out, so it needs a range before it and one after it.
+  def ranges(name)
+    from = name
+    found = inner(name).filter_map do |child|
+      piece = (">= #{from}, < #{child}" if before?(from, child))
+      from = after(child)
+      piece
+    end
+    found << ">= #{from}, < #{after(name)}" if before?(from, after(name))
+    found.empty? ? [">= #{name}, < #{after(name)}"] : found.first(100)
+  end
 
+  def inner(name)
+    @names.select { it.start_with?("#{name}.") }.sort_by { Gem::Version.new(it) }
+  end
+
+  def before?(one, other) = Gem::Version.new(one) < Gem::Version.new(other)
+
+  def after(name)
     parts = name.split(".")
     parts[-1] = parts.last.succ
     parts.join(".")

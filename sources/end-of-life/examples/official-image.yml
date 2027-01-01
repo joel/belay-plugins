@@ -8,6 +8,6 @@ expect:
   warnings:
     - { id: eol-wikidb-17, kind: end_of_life, title: "WikiDB 17 gets no more updates after 2029-11-08", affected: [">= 17, < 18"], "on": "2029-11-08" }
     - { id: eol-wikidb-9.6, affected: [">= 9.6, < 9.7"] }
-    - { id: eol-wikidb-9, affected: [">= 9, < 9.6"] }
+    - { id: eol-wikidb-9, affected: [">= 9, < 9.6", ">= 9.7, < 10"] }
   requests:
     - url: https://endoflife.date/api/v1/products/wikidb
