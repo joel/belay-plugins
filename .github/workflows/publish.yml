@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false, path: registry }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { persist-credentials: false, repository: joel/belay-next, ref: 4903423bc10fa36935033f006266d996b301e169, path: belay } # v1.1.0
+        with: { persist-credentials: false, repository: joel/belay-next, ref: c04c693533572ba1ce5b7725a296acc17acff1c9, path: belay } # v1.1.1
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with: { working-directory: belay, bundler-cache: true }
       - name: Fetch what was published before, because numbers only go up and versions never change
