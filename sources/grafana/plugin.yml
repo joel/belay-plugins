@@ -9,7 +9,7 @@ licence: MIT
 image: belay
 run: [ruby, /plugin/plugin.rb]
 answers: [event]
-events: [update.started, update.installed, update.refused, update.caught, service.went_back]
+events: [update.started, update.installed, update.refused, update.caught, updates.halted, service.went_back]
 
 settings:
   server: { type: url, about: "the address of Grafana, such as http://192.0.2.5:3000" }

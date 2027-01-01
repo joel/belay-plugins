@@ -47,6 +47,7 @@ That shows the marks of the `belay` dashboard there too, to everybody who may vi
 | `belay` | every mark of this plugin |
 | `service:wiki` | one service |
 | `result:installed`, `result:caught`, `result:refused` | how an update ended |
+| `result:halted` | going back failed, and all updates are stopped |
 | `result:started` | it began, and no end was matched to it |
 | `result:went_back` | somebody went back to the version before |
 | `belay-event:…` | the id of the event, so that none is written twice |
@@ -59,7 +60,7 @@ That shows the marks of the `belay` dashboard there too, to everybody who may vi
 - Otherwise there are two separate marks: when the start was lost or arrives after its end, or when the update took
   longer than that. An open start alone means that no end is known, not that the update is still running.
 - An event that comes a second time writes nothing. Only if both arrive in the very same moment could two marks appear.
-- A region is the time of the whole update, as Belay told it. It is **not** the time the service was down.
+- A region goes from Belay's event that an update started to the event that it ended. It is **not** the time the service was down.
 
 ## What it does not do
 

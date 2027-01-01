@@ -125,7 +125,7 @@ end
 
 # Only the latest mark of this service before the end can be its start. If another end is in between, this one's start
 # is missing or late, and a region would claim a time that nobody measured.
-ends = %w[installed caught refused].include?(result)
+ends = %w[installed caught refused halted].include?(result)
 start = marks.select { |mark| mark.latest <= at }.max_by(&:latest) if ends
 
 if start&.open? && at - start.time <= LONGEST_UPDATE
