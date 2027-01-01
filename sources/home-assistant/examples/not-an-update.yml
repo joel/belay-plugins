@@ -1,0 +1,6 @@
+name: takes update entities only
+ask: running
+settings: { server: "https://home.example.org", entity: sensor.router_firmware }
+secrets: { token: an-invented-token }
+expect:
+  error: { message: sensor.router_firmware is not an update entity. Its name starts with update., retry: false }

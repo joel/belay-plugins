@@ -1,0 +1,8 @@
+name: names a version that cannot be compared
+ask: running
+settings: { server: "https://home.example.org", entity: update.bulb_firmware }
+secrets: { token: an-invented-token }
+web:
+  https://home.example.org/api/states/update.bulb_firmware: { json: { state: "off", attributes: { installed_version: "0x00000012" } } }
+expect:
+  error: { message: 'update.bulb_firmware has the installed version "0x00000012", which Belay cannot compare', retry: false }

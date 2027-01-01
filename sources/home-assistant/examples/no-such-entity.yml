@@ -1,0 +1,8 @@
+name: tells where to look for the name
+ask: running
+settings: { server: "https://home.example.org", entity: update.routr_firmware }
+secrets: { token: an-invented-token }
+web:
+  https://home.example.org/api/states/update.routr_firmware: { status: 404, json: { message: Entity not found. } }
+expect:
+  error: { message: "Home Assistant has no update.routr_firmware. Look for the name under Developer tools, States", retry: false }

@@ -1,0 +1,30 @@
+contract: "0.9"
+name: home-assistant
+version: 0.2.0
+title: Home Assistant
+about: Tells Home Assistant what Belay did, and watches the firmware and add-ons that its update entities know.
+homepage: https://joel.github.io/belay-plugins/
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [event, versions, running]
+events:
+  - update.waiting
+  - update.installed
+  - update.refused
+  - update.caught
+  - drill.failed
+  - look.failing
+  - updates.halted
+  - updates.resumed
+
+settings:
+  server: { type: url, about: "the address of Home Assistant, such as http://192.0.2.5:8123" }
+  send: { type: choice, choices: [notification, event], default: notification, about: "notification: a card in the sidebar; event: belay_event on its event bus" }
+  entity: { per: service, optional: true, about: "versions and running: the update entity, such as update.router_firmware" }
+
+hosts: ["{server}"]
+
+secrets:
+  token: { about: "a long-lived access token, from your profile in Home Assistant under Security" }

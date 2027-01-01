@@ -1,0 +1,14 @@
+name: creates one notification for a service
+ask: event
+settings: { server: "http://192.0.2.5:8123" }
+secrets: { token: an-invented-token }
+event: { type: update.caught, subject: photos, text: "Photos stays on 2.4.1. 2.5.0 did not start, and the old version is back with its data." }
+web:
+  POST http://192.0.2.5:8123/api/services/persistent_notification/create: { json: [] }
+expect:
+  requests:
+    - headers: { Authorization: Bearer an-invented-token }
+      json:
+        title: Belay
+        message: Photos stays on 2.4.1. 2.5.0 did not start, and the old version is back with its data.
+        notification_id: belay_photos

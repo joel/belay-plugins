@@ -1,0 +1,10 @@
+name: fires an event for automations
+ask: event
+settings: { server: "https://home.example.org", send: event }
+secrets: { token: an-invented-token }
+event: { type: updates.halted, subject: null, text: All updates are stopped. }
+web:
+  POST https://home.example.org/api/events/belay_event: { json: { message: Event belay_event fired. } }
+expect:
+  requests:
+    - json: { type: updates.halted, service: null, text: All updates are stopped. }

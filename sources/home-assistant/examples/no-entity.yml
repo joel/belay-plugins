@@ -1,0 +1,6 @@
+name: asks for the entity
+ask: versions
+settings: { server: "https://home.example.org" }
+secrets: { token: an-invented-token }
+expect:
+  error: { message: "say which update entity this is, with entity: such as entity: update.router_firmware", retry: false }

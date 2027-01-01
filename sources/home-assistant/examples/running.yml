@@ -1,0 +1,8 @@
+name: reads the version that is installed
+ask: running
+settings: { server: "https://home.example.org", entity: update.router_firmware }
+secrets: { token: an-invented-token }
+web:
+  https://home.example.org/api/states/update.router_firmware: { json: { state: "off", attributes: { installed_version: v7.16.2, latest_version: v7.16.2, release_url: null, release_summary: null } } }
+expect:
+  version: "7.16.2"

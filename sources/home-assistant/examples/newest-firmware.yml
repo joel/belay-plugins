@@ -1,0 +1,10 @@
+name: finds the newest firmware with its page and summary
+ask: versions
+settings: { server: "https://home.example.org", entity: update.router_firmware }
+secrets: { token: an-invented-token }
+web:
+  https://home.example.org/api/states/update.router_firmware: { json: { state: "on", attributes: { installed_version: "7.15", latest_version: "7.16.2", release_url: "https://example.org/router/7.16.2", release_summary: Fixes the DHCP server. } } }
+expect:
+  versions: [{ version: "7.16.2", url: "https://example.org/router/7.16.2", notes: Fixes the DHCP server. }]
+  requests:
+    - headers: { Authorization: Bearer an-invented-token }

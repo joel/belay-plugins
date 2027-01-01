@@ -1,0 +1,8 @@
+name: does not try again with a wrong token
+ask: event
+settings: { server: "https://home.example.org" }
+secrets: { token: an-invented-token }
+web:
+  POST https://home.example.org/api/services/persistent_notification/create: { status: 401, body: "401: Unauthorized" }
+expect:
+  error: { message: Home Assistant does not accept the token, retry: false }

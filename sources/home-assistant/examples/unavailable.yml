@@ -1,0 +1,8 @@
+name: says when the device is away
+ask: running
+settings: { server: "https://home.example.org", entity: update.plug_firmware }
+secrets: { token: an-invented-token }
+web:
+  https://home.example.org/api/states/update.plug_firmware: { json: { state: "unavailable", attributes: { friendly_name: Plug firmware } } }
+expect:
+  error: { message: "update.plug_firmware is unavailable. Is its device switched on and connected?" }
