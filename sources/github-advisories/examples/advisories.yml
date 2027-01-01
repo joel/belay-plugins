@@ -15,3 +15,4 @@ expect:
     - { id: GHSA-aaaa-bbbb-0009, affected: [unknown], fixed: ["3.9.0"] }
     - { id: GHSA-aaaa-bbbb-0010, affected: [">= v3.7.0, <= v3.7.4"] }
     - { id: GHSA-aaaa-bbbb-0011, affected: ["2.0.0-rc1 - 2.14.19"] }
+    - { id: GHSA-aaaa-bbbb-0012, affected: [">= v3.7.0-ea.1, <= v3.7.0-rc.2"] }

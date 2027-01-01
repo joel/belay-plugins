@@ -7,7 +7,7 @@ Warns about the security holes that a project has published in its own repositor
 - It knows only what the project publishes there. An empty answer does not mean that a project is safe.
 - It does not ask GitHub's reviewed advisory database, and no CVE list.
 - It never updates, stops or delays anything, and it does not say whether you are affected. Belay does that.
-- It does not correct careless ranges. Where Belay cannot read one, Belay says that it cannot tell.
+- It does not correct careless ranges, with one exception below. Where Belay cannot read one, Belay says that it cannot tell.
 
 ## Token
 
@@ -51,12 +51,15 @@ services:
 
 An advisory can name several packages. Left out are those that are clearly something else: a name with the word `android`, `ios`, `mobile`, `desktop`, `companion` or `cli` (unless the repository has that word in its name), GitHub Actions, and the Go toolchain, whose versions are not the server's. A package without a name, or with an odd one, stays. An advisory of which nothing is left is left out.
 
-Ranges are passed on as the project wrote them, with these changes, which keep their meaning:
+Ranges are passed on as the project wrote them. These changes keep their meaning:
 
 - `a || b` becomes two ranges, `≤` and `≥` become `<=` and `>=`, `a through b` becomes `a - b`.
-- A start such as `>= 3.7.0-ea.1` becomes `>= 3.7.0`, because Belay does not know `-ea`.
-- **A start without an end**, such as `>= 12.0.0` with "patched versions: 12.0.2", gets the end `< 12.0.2`. As written, it would warn about every version to come. With several patched versions, such as `9.2.10, 9.3.4`, the highest is the end, so a patched older line can still be warned about. This trusts the project's "patched versions".
+- A start such as `>= 3.7.0-ea.1` before a plain end becomes `>= 3.7.0`, because Belay does not know `-ea`.
 - No range at all becomes `unknown`.
+
+One change is an interpretation, and it is the only one:
+
+- **A start without an end**, such as `>= 12.0.0` with "patched versions: 12.0.2", gets the end `< 12.0.2`. As written, it would warn about every version to come. With several patched versions, such as `9.2.10, 9.3.4`, the highest is the end, so a patched older line can still be warned about. This trusts the project's "patched versions".
 
 A bare version, such as `10.0.17`, is not turned into "exactly this one": the writer often means "I tested this one".
 

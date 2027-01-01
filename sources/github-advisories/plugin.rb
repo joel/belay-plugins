@@ -57,7 +57,7 @@ class Ranges
   ONLY_A_START = /\A>=?\s*v?(\d+(?:\.\d+){0,3})(?:-[0-9A-Za-z.]+)?\z/
 
   # Belay reads no "-ea". For a version that it can compare, ">= 3.7.0-ea.1" is ">= 3.7.0".
-  EARLY_START = /(>=\s*v?\d+(?:\.\d+){0,3})-ea\.\d+/
+  EARLY_START = /\A(>=\s*v?\d+(?:\.\d+){0,3})-ea\.\d+(?=\s*,\s*<=?\s*v?\d+(?:\.\d+){0,3}\z)/
   THROUGH = /\A(v?\d[0-9A-Za-z.-]*) through (v?\d[0-9A-Za-z.-]*)\z/
 
   def initialize(entry)
@@ -75,7 +75,7 @@ class Ranges
 
   private
 
-  def spelled(range) = range.sub(THROUGH, '\1 - \2').gsub(EARLY_START, '\1')
+  def spelled(range) = range.sub(THROUGH, '\1 - \2').sub(EARLY_START, '\1')
 
   # ">= 10.0.0" with "patched in 10.0.3" would otherwise mean every version to come.
   def closed(range)
@@ -106,7 +106,7 @@ class Advice
 
     ranges = @entries.map { Ranges.new(it) }
     affected = ranges.flat_map(&:affected).uniq.first(100)
-    fixed = ranges.flat_map(&:fixed).uniq
+    fixed = ranges.flat_map(&:fixed).uniq.grep(/\d+\.\d+/).grep_v(/@/)
     names = @entries.filter_map { it.dig("package", "name").to_s.strip }.reject(&:empty?).uniq
     severity = @advisory["severity"]
     {id: @advisory.fetch("ghsa_id"), kind: "security", severity: (severity if SEVERITIES.include?(severity)),

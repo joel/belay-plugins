@@ -235,5 +235,25 @@
     "vulnerable_functions": []
    }
   ]
+ },
+ {
+  "ghsa_id": "GHSA-aaaa-bbbb-0012",
+  "summary": "Invented hole 12",
+  "severity": null,
+  "state": "published",
+  "published_at": "2026-12-18T10:00:00Z",
+  "html_url": "https://github.com/team/wiki/security/advisories/GHSA-aaaa-bbbb-0002",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "go",
+     "name": "team/wiki"
+    },
+    "vulnerable_version_range": ">= v3.7.0-ea.1, <= v3.7.0-rc.2",
+    "patched_versions": "None",
+    "vulnerable_functions": []
+   }
+  ]
  }
 ]
