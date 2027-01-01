@@ -34,6 +34,24 @@ EVENTS = {
   "updates.resumed" => ["Updates go on", "success"]
 }.freeze
 
+# Apprise lists what it did in "details". An empty list says that no address was chosen at all.
+def undelivered(body, tags)
+  details = begin
+    JSON.parse(body.to_s)
+  rescue JSON::ParserError
+    nil
+  end
+  details = details["details"] if details.is_a?(Hash)
+  reason = if details != []
+    "An address failed."
+  elsif tags
+    "No address has the tags #{tags}."
+  else
+    "No address without a tag. Set tags, for example to all."
+  end
+  "Apprise could not send to every address. #{reason} Its log says more"
+end
+
 ask = JSON.parse($stdin.gets)
 event = ask["event"]
 server, key, tags = ask["settings"].values_at("server", "key", "tags")
@@ -55,8 +73,6 @@ when 200 then say(answer: {})
 when 204, 404 then give_up(nothing, again: false)
 when 401, 403 then give_up("#{server} asks for a login. This plugin cannot log in, so let Belay reach Apprise without one", again: false)
 # No second try: Apprise does not say which addresses got it, and they would get it again.
-when 424
-  hint = tags ? "Is there an address with the tags #{tags}?" : "If all your addresses have tags, set tags, for example to all."
-  give_up("Apprise could not send to every address. #{hint} Its log says more", again: false)
+when 424 then give_up(undelivered(reply["body"], tags), again: false)
 else give_up("#{server} did not take the message: #{reply["status"] || reply["error"]["message"]}")
 end
