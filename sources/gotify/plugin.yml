@@ -1,0 +1,29 @@
+contract: "0.9"
+name: gotify
+version: 0.1.1
+title: Gotify
+about: Sends what Belay did to your phone through your own Gotify server.
+homepage: https://joel.github.io/belay-plugins/plugins/gotify.html
+licence: MIT
+
+image: belay
+run: [sh, /plugin/plugin.sh]
+answers: [event]
+events:
+  - update.waiting
+  - update.installed
+  - update.refused
+  - update.caught
+  - drill.failed
+  - look.failing
+  - updates.halted
+  - updates.resumed
+
+settings:
+  server: { type: url, about: "the address of Gotify" }
+  priority: { type: number, default: 5, about: "how loud, from 0 to 10; halted updates always use 10" }
+
+hosts: ["{server}"]
+
+secrets:
+  token: { place: header X-Gotify-Key, about: "the token of an application, from the page Apps in Gotify" }

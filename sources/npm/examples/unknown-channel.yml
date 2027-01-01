@@ -1,0 +1,8 @@
+name: names the channels when there is no such one
+ask: versions
+settings: { package: some-app, channel: stabel }
+web:
+  https://registry.npmjs.org/-/package/some-app/dist-tags:
+    json: { latest: 2.5.0, stable: 2.4.1 }
+expect:
+  error: { message: "some-app has no channel stabel. It has: latest, stable", retry: false }

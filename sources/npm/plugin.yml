@@ -1,0 +1,17 @@
+contract: "0.9"
+name: npm
+version: 0.1.1
+title: npm
+about: Finds the version that a package on npmjs.com has in one of its channels.
+homepage: https://joel.github.io/belay-plugins/plugins/npm.html
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [versions]
+
+settings:
+  package: { per: service, about: "the name of the package, such as some-app or \"@team/some-app\"" }
+  channel: { per: service, default: latest, about: "the channel, which npm calls a dist-tag, such as latest or stable" }
+
+hosts: [registry.npmjs.org]

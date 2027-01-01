@@ -1,0 +1,14 @@
+name: finds the finished releases with their notes
+ask: versions
+settings: { server: "https://git.example.org/", repo: team/wiki }
+web:
+  https://git.example.org/api/v1/repos/team/wiki/releases?limit=30&draft=false&pre-release=false:
+    headers: { content-type: application/json }
+    file: releases.json
+expect:
+  versions:
+    - version: "1.25.0"
+      published: "2026-12-20T10:00:00Z"
+      url: https://git.example.org/team/wiki/releases/tag/v1.25.0
+      notes: "## Breaking\n- The search index is built again at the first start."
+    - { version: "1.24.0" }

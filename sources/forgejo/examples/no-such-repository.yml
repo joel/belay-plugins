@@ -1,0 +1,9 @@
+name: does not try again when there is no such repository
+ask: versions
+settings: { repo: team/wikki }
+web:
+  https://codeberg.org/api/v1/repos/team/wikki/releases?limit=30&draft=false&pre-release=false:
+    status: 404
+    json: { message: Not found }
+expect:
+  error: { message: "there is no repository team/wikki on https://codeberg.org, or it needs a token", retry: false }

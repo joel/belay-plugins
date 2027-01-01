@@ -5,3 +5,7 @@ about: More ways to find versions, to check a service, to be told and to be warn
 homepage: https://joel.github.io/belay-plugins/
 public: true       # a plugin that calls itself private is refused
 expires_days: 90   # the list is signed again every week, so an old one is a sign that something is wrong
+address: https://joel.github.io/belay-plugins/
+key: # the second one lies offline, for the day on which the first is lost or stolen
+  - ed25519:EH7TmCxOikgQTEy6mIfPWFLQHZZYAI/fnnr+mebe8oI=
+  - ed25519:jSnbOAsb1DeRvQGazwrkXq3NmR7dXIpNSBMGEeFv2Uk=

@@ -3,7 +3,7 @@ name: end-of-life
 version: 0.1.0
 title: End of life
 about: Warns about the last day of a version line, as endoflife.date knows it, such as PostgreSQL 14.
-homepage: https://joel.github.io/belay-plugins/
+homepage: https://joel.github.io/belay-plugins/plugins/end-of-life.html
 licence: MIT
 
 image: belay

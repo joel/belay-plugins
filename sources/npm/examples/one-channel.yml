@@ -1,0 +1,9 @@
+name: takes the version of the channel
+ask: versions
+settings: { package: "@team/some-app", channel: stable }
+web:
+  https://registry.npmjs.org/-/package/%40team%2Fsome-app/dist-tags:
+    json: { latest: 2.5.0, stable: 2.4.1, next: 3.0.0-beta.1 }
+expect:
+  versions:
+    - { version: "2.4.1", url: https://www.npmjs.com/package/@team/some-app/v/2.4.1 }

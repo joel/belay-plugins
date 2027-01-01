@@ -1,0 +1,10 @@
+name: is as loud as possible when all updates are stopped
+ask: event
+settings: { server: "https://push.example.org", priority: 2 }
+secrets: { token: an-invented-token }
+event: { type: updates.halted, subject: recipes, text: Going back did not work. All updates are stopped. }
+web:
+  POST https://push.example.org/message: { json: { id: 26 } }
+expect:
+  requests:
+    - json: { priority: 10 }

@@ -3,7 +3,7 @@ name: home-assistant
 version: 0.2.0
 title: Home Assistant
 about: Tells Home Assistant what Belay did, and watches the firmware and add-ons that its update entities know.
-homepage: https://joel.github.io/belay-plugins/
+homepage: https://joel.github.io/belay-plugins/plugins/home-assistant.html
 licence: MIT
 
 image: belay

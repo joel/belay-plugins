@@ -1,0 +1,11 @@
+name: sends the sentence
+ask: event
+settings: { server: "https://push.example.org" }
+secrets: { token: an-invented-token }
+event: { type: update.installed, subject: recipes, text: Recipes runs 3.2.0 now. }
+web:
+  POST https://push.example.org/message: { json: { id: 25 } }
+expect:
+  requests:
+    - headers: { X-Gotify-Key: an-invented-token }
+      json: { title: Belay, message: Recipes runs 3.2.0 now., priority: 5 }

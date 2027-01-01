@@ -3,7 +3,7 @@ name: prometheus
 version: 0.1.0
 title: Prometheus
 about: Holds an update to a PromQL query, such as an error rate under 1 %, before and after.
-homepage: https://joel.github.io/belay-plugins/
+homepage: https://joel.github.io/belay-plugins/plugins/prometheus.html
 licence: MIT
 
 image: belay

@@ -3,7 +3,7 @@ name: json
 version: 0.1.0
 title: JSON address
 about: Reads the versions that are out, or the one that runs, from any JSON address.
-homepage: https://joel.github.io/belay-plugins/
+homepage: https://joel.github.io/belay-plugins/plugins/json.html
 licence: MIT
 
 image: belay

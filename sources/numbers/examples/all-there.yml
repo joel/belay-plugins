@@ -1,0 +1,9 @@
+name: reads numbers, also deep inside, and the length of a list
+ask: check
+settings: { path: /api/stats, names: "pages, users.total, tags" }
+web:
+  service:/api/stats:
+    json: { pages: 412, users: { total: 7, active: 3 }, tags: [news, recipes] }
+expect:
+  state: ok
+  numbers: { pages: 412, users.total: 7, tags: 2 }

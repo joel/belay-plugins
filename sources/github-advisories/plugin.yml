@@ -3,7 +3,7 @@ name: github-advisories
 version: 0.1.0
 title: GitHub security advisories
 about: Warns about the security holes that a project has published in its own GitHub repository.
-homepage: https://joel.github.io/belay-plugins/
+homepage: https://joel.github.io/belay-plugins/plugins/github-advisories.html
 licence: MIT
 
 image: belay

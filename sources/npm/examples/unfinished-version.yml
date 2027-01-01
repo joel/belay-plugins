@@ -1,0 +1,8 @@
+name: says so when the channel holds an unfinished version
+ask: versions
+settings: { package: some-app, channel: next }
+web:
+  https://registry.npmjs.org/-/package/some-app/dist-tags:
+    json: { latest: 2.5.0, next: 3.0.0-beta.1 }
+expect:
+  error: { retry: false }

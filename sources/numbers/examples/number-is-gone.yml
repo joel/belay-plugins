@@ -1,0 +1,9 @@
+name: is not content when a number is missing
+ask: check
+settings: { path: /api/stats, names: "pages, drafts" }
+web:
+  service:/api/stats:
+    json: { pages: 412 }
+expect:
+  state: wait
+  why: /api/stats has no number called drafts

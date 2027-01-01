@@ -1,0 +1,15 @@
+contract: "0.9"
+name: numbers
+version: 0.1.1
+title: Numbers that may not fall
+about: Reads numbers from a JSON address of a service. When one is lower after an update, the old version comes back.
+homepage: https://joel.github.io/belay-plugins/plugins/numbers.html
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [check]
+
+settings:
+  path: { per: service, about: "where the service shows its numbers as JSON, such as /api/stats" }
+  names: { per: service, about: "which numbers, with commas between them and dots on the way in, such as \"pages, users.total\"" }

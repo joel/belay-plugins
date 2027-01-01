@@ -3,7 +3,7 @@ name: apprise
 version: 0.1.0
 title: Apprise
 about: Sends what Belay did through your own Apprise server, to mail, chat, MQTT and many others.
-homepage: https://joel.github.io/belay-plugins/
+homepage: https://joel.github.io/belay-plugins/plugins/apprise.html
 licence: MIT
 
 image: belay

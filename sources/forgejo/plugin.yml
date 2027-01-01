@@ -1,0 +1,20 @@
+contract: "0.9"
+name: forgejo
+version: 0.1.1
+title: Forgejo, Gitea and Codeberg
+about: Finds versions and their notes in the releases of a repository on a Forgejo or Gitea server.
+homepage: https://joel.github.io/belay-plugins/plugins/forgejo.html
+licence: MIT
+
+image: belay
+run: [ruby, /plugin/plugin.rb]
+answers: [versions]
+
+settings:
+  server: { type: url, default: https://codeberg.org, about: "the address of the server" }
+  repo: { per: service, about: "owner/repository, such as team/wiki" }
+
+hosts: ["{server}"]
+
+secrets:
+  token: { optional: true, about: "only for private repositories; an access token that may read them" }
