@@ -1,0 +1,7 @@
+# What this registry says about itself. Everything else is in plugins/, one file for each version.
+name: belay
+title: Plugins for Belay
+about: More ways to find versions, to check a service, to be told and to be warned. Every plugin here runs locked in, and says what it may do before you add it.
+homepage: https://joel.github.io/belay-plugins/
+public: true       # a plugin that calls itself private is refused
+expires_days: 90   # the list is signed again every week, so an old one is a sign that something is wrong

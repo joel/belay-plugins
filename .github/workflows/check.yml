@@ -1,0 +1,24 @@
+# Looks at a proposal. It runs for strangers, so it has no key, no secret and no right to write anything.
+# Never change this to pull_request_target: that would run with the rights of this repository.
+name: Check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0, path: registry }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, repository: joel/belay-next, ref: "v1.1.0", path: belay }
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with: { working-directory: belay, bundler-cache: true }
+      - name: Look at every entry that is new or different
+        working-directory: registry
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: .github/check.sh

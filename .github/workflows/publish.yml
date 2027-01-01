@@ -1,0 +1,76 @@
+# After a merge, and once a week: makes the list, signs it, and puts it on the branch "published" and on the website.
+# Three jobs, because the one that holds the key may write nothing, and the ones that write never see the key.
+name: Publish
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "17 5 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, path: registry }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, repository: joel/belay-next, ref: "v1.1.0", path: belay }
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with: { working-directory: belay, bundler-cache: true }
+      - name: Fetch what was published before, because numbers only go up and versions never change
+        working-directory: registry
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/joel/belay-plugins published >/dev/null; then
+            git clone --quiet --depth 1 --branch published https://github.com/joel/belay-plugins published
+            rm -rf published/.git
+          fi
+      - name: Make and sign the list. This packs files and runs none of them
+        working-directory: registry
+        env: { REGISTRY_KEY: "${{ secrets.REGISTRY_KEY }}" }
+        run: |
+          key="$RUNNER_TEMP/key.pem"
+          (umask 077 && printf '%s\n' "$REGISTRY_KEY" >"$key")
+          trap 'rm -f "$key"' EXIT
+          ../belay/bin/belay registry build . --key "$key"
+      - name: Make the website
+        working-directory: registry
+        run: |
+          ../belay/bin/belay registry site . --to _site
+          cp -R published/. _site/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: published, path: registry/published, if-no-files-found: error }
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with: { path: registry/_site }
+
+  branch:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: published, path: new }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git init --quiet --initial-branch published out
+          cd out
+          git remote add origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          if git fetch --quiet --depth 1 origin published; then git reset --quiet --soft FETCH_HEAD; fi
+          cp -R ../new/. .
+          git add --all
+          git diff --cached --quiet || git commit --quiet -m "The list, signed from $GITHUB_SHA"
+          git push --quiet origin published
+
+  website:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: pages
