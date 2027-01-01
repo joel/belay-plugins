@@ -26,10 +26,11 @@ def verdict(state, why = nil)
   exit
 end
 
+# What Prometheus writes for the numbers that Float() does not read.
+SPECIAL = {"NaN" => Float::NAN, "+Inf" => Float::INFINITY, "Inf" => Float::INFINITY, "-Inf" => -Float::INFINITY}.freeze
+
 # One series of the result: its labels, and its value as a number.
 Series = Struct.new(:labels, :number) do
-  SPECIAL = {"NaN" => Float::NAN, "+Inf" => Float::INFINITY, "Inf" => Float::INFINITY, "-Inf" => -Float::INFINITY}.freeze
-
   def self.of(labels, text)
     new(labels.except("__name__"), SPECIAL.fetch(text) { Float(text) })
   end
@@ -73,7 +74,7 @@ def series_in(body)
   when "scalar" then [Series.of({}, data.fetch("result").fetch(1))]
   else give_up("the query gives a #{data["resultType"]}, and it must give numbers of one moment. Remove a range such as [5m] at its end", again: false)
   end
-rescue JSON::ParserError, KeyError, IndexError, NoMethodError, TypeError, ArgumentError
+rescue JSON::ParserError, IndexError, NoMethodError, TypeError, ArgumentError
   give_up("the server did not answer like Prometheus. Is 'server' the address of Prometheus itself?")
 end
 
